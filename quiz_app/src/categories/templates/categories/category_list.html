@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Categories{% endblock %}
+{% block content %}
+<div class="header-row">
+  <h1>Categories</h1>
+  <a href="/" class="btn-outline">Back to Home</a>
+</div>
+
+<div class="grid">
+  {% for cat in categories %}
+    <div class="card">
+      <h3>{{ cat.icon }} {{ cat.name }}</h3>    
+      <p class="muted">{{ cat.description }}</p>
+      <p class="meta">Exams: {{ cat.exam_count }}</p>
+      <a href="{% url 'category_detail' cat.id %}" class="btn">View Exams</a>
+    </div>
+  {% empty %}
+    <div class="alert info">No categories created yet.</div>
+  {% endfor %}
+</div>
+{% endblock %}

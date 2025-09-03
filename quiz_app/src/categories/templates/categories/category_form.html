@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Create Category{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Create New Category</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div class="row-right">
+      <a href="{% url 'category_list' %}" class="btn-outline">Cancel</a>
+      <button class="btn" type="submit">Save</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

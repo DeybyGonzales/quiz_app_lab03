@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ exam.title }}{% endblock %}
+{% block content %}
+<div class="header-row">
+  <div>
+    <h1>{{ exam.title }}</h1>
+    <p class="muted">{{ exam.description }}</p>
+  </div>
+  <a class="btn" href="{% url 'question_create' exam.id %}">Add Question</a>
+</div>
+
+<h2>Questions</h2>
+{% if questions %}
+  <div class="accordion">
+    {% for question in questions %}
+      <details class="accordion-item">
+        <summary>{{ forloop.counter }}. {{ question.text }}</summary>
+        <ul class="list">
+          {% for choice in question.choices.all %}
+            <li class="list-item {% if choice.is_correct %}success{% endif %}">
+              {{ choice.text }} {% if choice.is_correct %}<span class="badge">Correct</span>{% endif %}
+            </li>
+          {% empty %}
+            <li class="list-item">No choices for this question.</li>
+          {% endfor %}
+        </ul>
+      </details>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="alert info">
+    This exam has no questions yet.
+    <a href="{% url 'question_create' exam.id %}">Add the first question</a>.
+  </div>
+{% endif %}
+
+<p><a class="btn-outline" href="{% url 'exam_list' %}">Back to list</a></p>
+{% endblock %}

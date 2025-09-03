@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ category.name }}{% endblock %}
+{% block content %}
+<div class="header-row">
+  <div>
+    <h1>{{ category.icon }} {{ category.name }}</h1>
+    <p class="muted">{{ category.description }}</p>
+  </div>
+  <a href="{% url 'category_list' %}" class="btn-outline">Back to Categories</a>
+</div>
+
+<h2>Exams in this category</h2>
+<div class="grid">
+  {% for exam in exams %}
+    <div class="card">
+      <h3>{{ exam.title }}</h3>
+      <p class="muted">{{ exam.description|truncatechars:120 }}</p>
+      <a href="{% url 'exam_detail' exam.id %}" class="btn">Go to Exam</a>
+    </div>
+  {% empty %}
+    <div class="alert info">No exams in this category.</div>
+  {% endfor %}
+</div>
+{% endblock %}

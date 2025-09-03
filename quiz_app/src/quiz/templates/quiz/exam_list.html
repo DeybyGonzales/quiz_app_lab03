@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Exams{% endblock %}
+{% block content %}
+<div class="header-row">
+  <h1>Available Exams</h1>
+  <a href="{% url 'exam_create' %}" class="btn">Create Exam</a>
+</div>
+<div class="grid">
+  {% if exams %}
+    {% for exam in exams %}
+      <div class="card">
+        <h3>{{ exam.title }}</h3>
+        <p class="muted">{{ exam.description|truncatechars:120 }}</p>
+        <p class="meta">Questions: {{ exam.get_question_count }}</p>
+        <a class="btn-outline" href="{% url 'exam_detail' exam.id %}">Details</a>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="alert info">No exams yet. <a href="{% url 'exam_create' %}">Create the first one</a>.</div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Add Question{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Add Question to: {{ exam.title }}</h2>
+  <form method="post">
+    {% csrf_token %}
+    <label>Question text</label>
+    {{ question_form.text }}
+    {% if question_form.text.errors %}<div class="error">{{ question_form.text.errors }}</div>{% endif %}
+
+    <h3>Choices</h3>
+    <div class="alert info">Check "Is correct" in exactly one choice.</div>
+
+    {{ formset.management_form }}
+    <div>
+      {% for choice_form in formset %}
+        <div class="card subtle">
+          <label>Choice {{ forloop.counter }}</label>
+          {{ choice_form.text }}
+          <label class="inline">
+            {{ choice_form.is_correct }} <span>Is correct</span>
+          </label>
+          {{ choice_form.id }}
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="row-right">
+      <a class="btn-outline" href="{% url 'exam_detail' exam.id %}">Cancel</a>
+      <div class="btn-group">
+        <button class="btn-secondary" type="submit" name="add_another">Save & add another</button>
+        <button class="btn" type="submit">Save & finish</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const checkboxes = document.querySelectorAll('input[type=checkbox]');
+  checkboxes.forEach(cb => cb.addEventListener('change', function() {
+    if (this.checked) {
+      checkboxes.forEach(other => { if (other !== this) other.checked = false; });
+    }
+  }));
+});
+</script>
+{% endblock %}
